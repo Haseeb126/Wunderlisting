@@ -1,0 +1,56 @@
+<% if(currUser) { %>
+<div class="container review-page">
+  <section class="hero review-hero">
+    <h1>Share your experience</h1>
+    <p>Tell others what you loved and rate your stay from 1 to 5 stars.</p>
+  </section>
+
+  <main class="card review-card">
+    <form
+      action="/listings/<%= listing._id %>/reviews"
+      method="POST"
+      class="review-form"
+    >
+      <div class="form-group mb-3">
+        <label for="rating" class="form-label">Rating</label>
+        <div class="rating-input" id="rating" aria-label="Select rating">
+          <% for (let star = 5; star >= 1; star--) { %>
+          <input
+            type="radio"
+            name="review[rating]"
+            value="<%= star %>"
+            id="star-<%= star %>"
+            required
+          />
+          <label
+            for="star-<%= star %>"
+            title="<%= star %> star<%= star > 1 ? 's' : '' %>"
+          >
+            ★
+          </label>
+          <% } %>
+        </div>
+        <small class="text-muted">Choose from 1 (lowest) to 5 (highest).</small>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="comment" class="form-label">Your review</label>
+        <textarea
+          id="comment"
+          name="review[comment]"
+          class="form-control"
+          rows="5"
+          placeholder="What made your stay memorable?"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-actions d-flex">
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </div>
+    </form>
+  </main>
+</div>
+<% } %>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

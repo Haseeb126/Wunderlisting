@@ -1,0 +1,80 @@
+<section class="reviews-section">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">What guests are saying</p>
+      <h2>Recent reviews</h2>
+    </div>
+    <div class="section-metrics">
+      <% if (reviewCount > 0) { %>
+      <div class="avg-rating" title="Average rating">
+        <div class="avg-stars">
+          <% for (let i = 1; i <= 5; i++) { %>
+          <span class="star <%= i <= Math.round(avgRating) ? 'filled' : '' %>"
+            >★</span
+          >
+          <% } %>
+        </div>
+        <span class="avg-number"><%= avgRating.toFixed(1) %>/5</span>
+      </div>
+      <% } %>
+      <div class="review-count">
+        <%= reviewCount %> review<%= reviewCount === 1 ? '' : 's' %>
+      </div>
+    </div>
+  </div>
+
+  <% if (listing.reviews && listing.reviews.length) { %>
+  <div class="reviews-grid">
+    <% listing.reviews.slice().reverse().forEach((review) => { %>
+    <article class="review-card">
+      <div class="review-card__header">
+        <div class="review-author">
+          @ <%= (review.author && review.author.username) ?
+          review.author.username : 'Unknown user' %>
+        </div>
+        <div class="review-line">
+          <div
+            class="rating-stars"
+            aria-label="<%= review.rating %> star rating"
+          >
+            <% for (let i = 1; i <= 5; i++) { %>
+            <span class="star <%= i <= review.rating ? 'filled' : '' %>"
+              >★</span
+            >
+            <% } %>
+          </div>
+          <span class="review-date"
+            ><%= new Date(review.createdAt).toLocaleDateString('en-US') %></span
+          >
+        </div>
+        <% if (currUser && review.author &&
+        currUser._id.equals(review.author._id)) { %>
+        <div class="review-actions">
+          <form
+            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+            method="POST"
+          >
+            <button
+              type="submit"
+              class="review-delete-btn"
+              title="Delete review"
+            >
+              🗑️ Delete
+            </button>
+          </form>
+        </div>
+        <% } %>
+      </div>
+      <p class="review-text"><%= review.comment %></p>
+    </article>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="no-reviews-card">
+    <div>
+      <h4>No reviews yet</h4>
+      <p>Be the first to share your experience for this listing.</p>
+    </div>
+  </div>
+  <% } %>
+</section>

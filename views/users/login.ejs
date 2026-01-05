@@ -1,0 +1,47 @@
+<% layout("layouts/boilerplate") %>
+
+<main class="auth-page d-flex align-items-center justify-content-center">
+  <section class="auth-card card shadow-lg border-0">
+    <div class="card-body p-4 p-md-5">
+      <h1 class="auth-title h3 mb-2 text-center">Welcome back</h1>
+      <p class="auth-subtitle text-muted mb-4 text-center">
+        Log in to manage your listings and reviews.
+      </p>
+
+      <form action="/login" method="POST" class="auth-form">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            required
+            placeholder="yourusername"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            required
+            placeholder="Your password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3 auth-btn">
+          Log In
+        </button>
+
+        <p class="auth-switch text-center mb-0">
+          New to WunderLustt?
+          <a href="/signup" class="auth-link">Create an account</a>
+        </p>
+      </form>
+    </div>
+  </section>
+</main>

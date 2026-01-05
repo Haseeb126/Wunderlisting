@@ -1,0 +1,60 @@
+<% layout("layouts/boilerplate") %>
+
+<main class="auth-page d-flex align-items-center justify-content-center">
+  <section class="auth-card card shadow-lg border-0">
+    <div class="card-body p-4 p-md-5">
+      <h1 class="auth-title h3 mb-2 text-center">Create your account</h1>
+      <p class="auth-subtitle text-muted mb-4 text-center">
+        Join WunderLustt and start exploring amazing stays.
+      </p>
+
+      <form action="/signup" method="POST" class="auth-form">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            required
+            placeholder="yourusername"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            required
+            minlength="6"
+            placeholder="Choose a strong password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3 auth-btn">
+          Sign Up
+        </button>
+
+        <p class="auth-switch text-center mb-0">
+          Already have an account?
+          <a href="/login" class="auth-link">Log in</a>
+        </p>
+      </form>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,93 @@
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-wrapper">
+      <div class="navbar-brand">
+        <a href="/" class="logo">
+          <span class="logo-icon">🌍</span>
+          <span class="logo-text">WunderLustt</span>
+        </a>
+      </div>
+
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="navbar-menu" id="navbar-menu">
+        <ul class="navbar-nav nav-actions">
+          <% if (!currUser) { %>
+          <li class="nav-item">
+            <a href="/signup" class="btn btn-outline-light nav-auth-btn"
+              >Sign Up</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/login" class="btn btn-light nav-auth-btn nav-login-btn"
+              >Log In</a
+            >
+          </li>
+          <% } else { %>
+          <li class="nav-item dropdown">
+            <button
+              class="btn btn-light nav-profile-btn dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <span class="avatar-circle"
+                ><%= (currUser.username || "U").charAt(0).toUpperCase() %></span
+              >
+            </button>
+            <ul class="dropdown-menu nav-profile-menu">
+              <li class="dropdown-header">
+                <div class="profile-meta">
+                  <div class="profile-name"><%= currUser.username %></div>
+                  <div class="profile-email"><%= currUser.email %></div>
+                </div>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="/logout">Log Out</a></li>
+            </ul>
+          </li>
+          <% } %>
+        </ul>
+
+        <ul class="navbar-nav nav-left">
+          <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+          <li class="nav-item">
+            <a href="/listings" class="nav-link">Listings</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item create-btn-item">
+            <a href="/listings/new" class="btn btn-create-nav"
+              >+ Create Listing</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const navbarMenu = document.getElementById("navbar-menu");
+
+  if (hamburger && navbarMenu) {
+    hamburger.addEventListener("click", () => {
+      navbarMenu.classList.toggle("active");
+      hamburger.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        navbarMenu.classList.remove("active");
+        hamburger.classList.remove("active");
+      });
+    });
+  }
+</script>
