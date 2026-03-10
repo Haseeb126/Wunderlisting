@@ -20,7 +20,9 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./Models/user.js");
 const { data } = require("./init/data.js");
-require("dotenv").config();
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config();
+}
 const dbUrl = process.env.ATLASDB_URL;
 
 if (!dbUrl) {
@@ -35,14 +37,16 @@ const store = MongoStore.create({
   touchAfter: 24 * 3600,
 });
 
+app.set("trust proxy", 1);
+
 app.use(
   session({
     store,
-    secret: process.env.SECRET,
+    secret: process.env.SECRET || "dev-secret-change-this",
     resave: false,
     saveUninitialized: true,
     cookie: {
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       expires: Date.now() + 1000 * 60 * 60 * 24 * 7, // 1 week
       maxAge: 1000 * 60 * 60 * 24 * 7, // 1 week
       httpOnly: true,
@@ -151,16 +155,21 @@ app.use((error, req, res, next) => {
 });
 
 const port = process.env.PORT || 8080;
-const server = app.listen(port, () => {
-  console.log(`Listening on port ${port}`);
-});
 
-server.on("error", (err) => {
-  if (err && err.code === "EADDRINUSE") {
-    console.error(
-      `Port ${port} is already in use. Stop the other process or set PORT to a different value.`
-    );
-    process.exit(1);
-  }
-  throw err;
-});
+if (!process.env.VERCEL) {
+  const server = app.listen(port, () => {
+    console.log(`Listening on port ${port}`);
+  });
+
+  server.on("error", (err) => {
+    if (err && err.code === "EADDRINUSE") {
+      console.error(
+        `Port ${port} is already in use. Stop the other process or set PORT to a different value.`
+      );
+      process.exit(1);
+    }
+    throw err;
+  });
+}
+
+module.exports = app;
